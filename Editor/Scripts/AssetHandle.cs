@@ -367,7 +367,7 @@ namespace GBG.AssetQuickAccess.Editor
             }
         }
 
-        public int GetAssetInstanceId()
+        public EntityId GetAssetInstanceId()
         {
             switch (Category)
             {
@@ -375,15 +375,15 @@ namespace GBG.AssetQuickAccess.Editor
                 case AssetCategory.SceneObject:
                     if (_asset)
                     {
-                        int instanceId = _asset.GetInstanceID();
+                        EntityId instanceId = _asset.GetEntityId();
                         return instanceId;
                     }
-                    return 0;
+                    return EntityId.None;
 
                 case AssetCategory.ExternalFile:
                 case AssetCategory.Url:
                 case AssetCategory.MenuItem:
-                    return 0;
+                    return EntityId.None;
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(Category), Category, null);

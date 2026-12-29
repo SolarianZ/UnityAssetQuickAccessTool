@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEditor.Callbacks;
+using UnityEngine;
 using UObject = UnityEngine.Object;
 
 namespace GBG.AssetQuickAccess.Editor
@@ -7,9 +8,9 @@ namespace GBG.AssetQuickAccess.Editor
     internal static class AssetOpenListener
     {
         [OnOpenAsset(0)]
-        public static bool OnOpenAsset(int instanceID)
+        public static bool OnOpenAsset(EntityId instanceID)
         {
-            UObject obj = EditorUtility.InstanceIDToObject(instanceID);
+            UObject obj = EditorUtility.EntityIdToObject(instanceID);
             AssetQuickAccessLocalCache.instance.AddRecentAsset(obj);
             if (AssetQuickAccessWindow.instance)
                 AssetQuickAccessWindow.instance.SetViewDirtyDelay();
