@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UObject = UnityEngine.Object;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace GBG.AssetQuickAccess.Editor
 {
@@ -137,7 +139,9 @@ namespace GBG.AssetQuickAccess.Editor
         }
 #endif
 
+#if UNITY_6000_7_OR_NEWER
         [NoAutoStaticsCleanup]
+#endif
         internal static AssetQuickAccessWindow instance { get; private set; }
         private bool _isViewDirty;
         private bool _setViewDirtyOnFocus;

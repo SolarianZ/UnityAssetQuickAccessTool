@@ -367,7 +367,11 @@ namespace GBG.AssetQuickAccess.Editor
             }
         }
 
+#if UNITY_6000_3_OR_NEWER
         public EntityId GetAssetInstanceId()
+#else
+        public int GetAssetInstanceId()
+#endif
         {
             switch (Category)
             {
@@ -375,15 +379,27 @@ namespace GBG.AssetQuickAccess.Editor
                 case AssetCategory.SceneObject:
                     if (_asset)
                     {
+#if UNITY_6000_3_OR_NEWER
                         EntityId instanceId = _asset.GetEntityId();
+#else
+                        int instanceId = _asset.GetInstanceID();
+#endif
                         return instanceId;
                     }
+#if UNITY_6000_3_OR_NEWER
                     return EntityId.None;
-
+#else
+                    return 0;
+#endif
+                
                 case AssetCategory.ExternalFile:
                 case AssetCategory.Url:
                 case AssetCategory.MenuItem:
+#if UNITY_6000_3_OR_NEWER
                     return EntityId.None;
+#else
+                    return 0;
+#endif
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(Category), Category, null);
