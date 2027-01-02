@@ -270,9 +270,9 @@ namespace GBG.AssetQuickAccess.Editor
             GUIUtility.systemCopyBuffer = GetAssetTypeFullName();
         }
 
-        public void CopyInstanceIdToSystemBuffer()
+        public void CopyAssetIdToSystemBuffer()
         {
-            GUIUtility.systemCopyBuffer = GetAssetInstanceId().ToString();
+            GUIUtility.systemCopyBuffer = GetAssetId().ToString();
         }
 
         public string GetAssetName()
@@ -367,7 +367,11 @@ namespace GBG.AssetQuickAccess.Editor
             }
         }
 
-        public int GetAssetInstanceId()
+#if UNITY_6000_3_OR_NEWER
+        public EntityId GetAssetId()
+#else
+        public int GetAssetId()
+#endif
         {
             switch (Category)
             {
@@ -375,15 +379,27 @@ namespace GBG.AssetQuickAccess.Editor
                 case AssetCategory.SceneObject:
                     if (_asset)
                     {
-                        int instanceId = _asset.GetInstanceID();
-                        return instanceId;
+#if UNITY_6000_3_OR_NEWER
+                        EntityId assetId = _asset.GetEntityId();
+#else
+                        int assetId = _asset.GetInstanceID();
+#endif
+                        return assetId;
                     }
+#if UNITY_6000_3_OR_NEWER
+                    return EntityId.None;
+#else
                     return 0;
-
+#endif
+                
                 case AssetCategory.ExternalFile:
                 case AssetCategory.Url:
                 case AssetCategory.MenuItem:
+#if UNITY_6000_3_OR_NEWER
+                    return EntityId.None;
+#else
                     return 0;
+#endif
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(Category), Category, null);

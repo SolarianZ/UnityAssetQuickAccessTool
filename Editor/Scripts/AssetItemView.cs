@@ -227,7 +227,11 @@ namespace GBG.AssetQuickAccess.Editor
                 genericMenu.AddItem(new GUIContent("Copy Path"), false, AssetHandle.CopyPathToSystemBuffer);
                 genericMenu.AddItem(new GUIContent("Copy Guid"), false, AssetHandle.CopyGuidToSystemBuffer);
                 genericMenu.AddItem(new GUIContent("Copy Type"), false, AssetHandle.CopyTypeFullNameToSystemBuffer);
-                genericMenu.AddItem(new GUIContent("Copy Instance Id"), false, AssetHandle.CopyInstanceIdToSystemBuffer);
+#if UNITY_6000_3_OR_NEWER
+                genericMenu.AddItem(new GUIContent("Copy Entity Id"), false, AssetHandle.CopyAssetIdToSystemBuffer);
+#else
+                genericMenu.AddItem(new GUIContent("Copy Instance Id"), false, AssetHandle.CopyAssetIdToSystemBuffer);
+#endif
                 genericMenu.AddItem(new GUIContent("Show in Folder"), false, AssetHandle.ShowInFolder);
             }
             else
@@ -249,7 +253,11 @@ namespace GBG.AssetQuickAccess.Editor
                 genericMenu.AddItem(new GUIContent("Open"), false, AssetHandle.OpenAsset);
                 genericMenu.AddItem(new GUIContent("Copy Hierarchy Path"), false, AssetHandle.CopyPathToSystemBuffer);
                 genericMenu.AddItem(new GUIContent("Copy Type"), false, AssetHandle.CopyTypeFullNameToSystemBuffer);
-                genericMenu.AddItem(new GUIContent("Copy Instance Id"), false, AssetHandle.CopyInstanceIdToSystemBuffer);
+#if UNITY_6000_3_OR_NEWER
+                genericMenu.AddItem(new GUIContent("Copy Entity Id"), false, AssetHandle.CopyAssetIdToSystemBuffer);
+#else
+                genericMenu.AddItem(new GUIContent("Copy Instance Id"), false, AssetHandle.CopyAssetIdToSystemBuffer);
+#endif
             }
             else if (AssetHandle.Scene)
             {
