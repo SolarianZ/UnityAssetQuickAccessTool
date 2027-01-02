@@ -1,6 +1,6 @@
 {
   "name": "com.greenbamboogames.assetquickaccess",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "displayName": "Asset Quick Access!",
   "description": "Pin frequently used objects to a separate editor window. An enhanced version of Unity's Favorites feature.",
   "unity": "2021.3",
@@ -15,8 +15,8 @@
   ],
   "author": {
     "name": "ZQY",
-    "email": "vdergow@hotmail.com",
-    "url": "https://github.com/SolarianZ"
+    "url": "https://github.com/SolarianZ",
+    "email": "vdergow@hotmail.com"
   },
   "type": "tool",
   "hideInEditor": false
