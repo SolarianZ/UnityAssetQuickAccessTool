@@ -9,15 +9,15 @@ namespace GBG.AssetQuickAccess.Editor
     {
         [OnOpenAsset(0)]
 #if UNITY_6000_3_OR_NEWER
-        public static bool OnOpenAsset(EntityId instanceID)
+        public static bool OnOpenAsset(EntityId assetId)
 #else
-        public static bool OnOpenAsset(int instanceID)
+        public static bool OnOpenAsset(int assetId)
 #endif
         {
 #if UNITY_6000_3_OR_NEWER
-            UObject obj = EditorUtility.EntityIdToObject(instanceID);
+            UObject obj = EditorUtility.EntityIdToObject(assetId);
 #else
-            UObject obj = EditorUtility.InstanceIDToObject(instanceID);
+            UObject obj = EditorUtility.InstanceIDToObject(assetId);
 #endif
             AssetQuickAccessLocalCache.instance.AddRecentAsset(obj);
             if (AssetQuickAccessWindow.instance)

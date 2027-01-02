@@ -270,9 +270,9 @@ namespace GBG.AssetQuickAccess.Editor
             GUIUtility.systemCopyBuffer = GetAssetTypeFullName();
         }
 
-        public void CopyInstanceIdToSystemBuffer()
+        public void CopyAssetIdToSystemBuffer()
         {
-            GUIUtility.systemCopyBuffer = GetAssetInstanceId().ToString();
+            GUIUtility.systemCopyBuffer = GetAssetId().ToString();
         }
 
         public string GetAssetName()
@@ -368,9 +368,9 @@ namespace GBG.AssetQuickAccess.Editor
         }
 
 #if UNITY_6000_3_OR_NEWER
-        public EntityId GetAssetInstanceId()
+        public EntityId GetAssetId()
 #else
-        public int GetAssetInstanceId()
+        public int GetAssetId()
 #endif
         {
             switch (Category)
@@ -380,11 +380,11 @@ namespace GBG.AssetQuickAccess.Editor
                     if (_asset)
                     {
 #if UNITY_6000_3_OR_NEWER
-                        EntityId instanceId = _asset.GetEntityId();
+                        EntityId assetId = _asset.GetEntityId();
 #else
-                        int instanceId = _asset.GetInstanceID();
+                        int assetId = _asset.GetInstanceID();
 #endif
-                        return instanceId;
+                        return assetId;
                     }
 #if UNITY_6000_3_OR_NEWER
                     return EntityId.None;
